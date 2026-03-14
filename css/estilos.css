@@ -1,0 +1,387 @@
+/*      CSS GENERALES   */
+
+/*colores web*/
+:root{
+    --color1:#ff3f2e;
+    --color2: #fffbf0;
+    --color3: #4b3621;
+}
+/*tipografías*/
+@font-face {
+    font-family: "Poppins Regular";
+    src: url(../fonts/Poppins-Regular.ttf) format("truetype");
+    font-weight:400 ; /*Regular*/
+    font-style: normal;
+}
+
+@font-face {
+    font-family: Poppins SemiBold;
+    src: url(../fonts/Poppins-SemiBold.ttf) format("truetype");
+    font-weight:600 ; /*SemiBold*/
+    font-style: normal;
+}
+
+*{
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: var(--color2);
+    margin: 0;
+}
+
+h1{
+    color: var(--color1);
+    font-family:"Poppins SemiBold";
+    font-size: 230px;
+    margin-top: 0%;
+    margin-bottom: 0%;
+}
+
+
+
+/*      CSS NAV     */
+
+#menu{
+    display: flex;
+    justify-content:space-between;
+    overflow: hidden;
+    align-items: center;
+    padding-left: 50px;
+    padding-right: 50px;
+    border-bottom: 2px solid var(--color3);
+}
+
+nav a{
+    font-family: "Poppins Regular";
+    text-decoration: none;
+    color:var(--color3);   
+    border: 2px solid transparent;
+    border-radius: 40px;
+    padding: 8px;
+}
+
+nav a:hover{
+    border: 2px solid var(--color3);
+    border-radius: 40px;
+    padding: 8px;
+}
+/* resaltar página del menú dónde estamos */
+nav a.activo{
+    font-family: "Poppins SemiBold";
+    border-radius: 40px;
+}
+
+
+
+/*      CSS INICIO      */
+
+/* contenedor 1 */
+.inicio_contenedor1{
+    display: flex;
+    justify-content: center;
+}
+
+.imagen_inicio1{
+    border-radius: 50px;
+    width: 95%;
+    border: 10px solid var(--color1);
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* contenedor 2 */
+.inicio_contenedor2{
+    background-color: #ff3f2e;
+}
+
+h2{
+    font-family: "Poppins SemiBold";
+    font-size: 70px;
+    color: var(--color2);
+    padding-left: 40px;
+    padding-top: 40px;
+    margin: 0%;
+}
+
+.texto_contenedor2{
+    display: flex;
+    align-items:end;
+    margin-top: 20%;
+    padding-bottom:40px;
+}
+
+.p1{
+    font-family: "Poppins SemiBold";
+    font-size: 40px;
+    color: var(--color2);
+    padding-left: 40px;
+    margin:0%;
+}
+
+.p2{
+    color: var(--color2);
+    font-family: "Poppins Regular";
+    font-size: 20px;
+    padding-left: 50%;
+    padding-right: 40px;
+    margin:0%;
+}
+
+/* contenedor 3 */
+.inicio_contenedor3{
+    display: flex;
+    background-color: var(--color3);
+    height: 700px;
+    overflow: hidden;
+}
+
+.inicio_contenedor3 p{
+    font-family: "Poppins SemiBold";
+    color: var(--color2);
+    font-size: 200px;
+    line-height: 180px;
+    margin: -0.8rem;
+}
+
+.imagenes_contenedor3{
+    z-index: 2;
+    position: absolute;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    padding-left: 5%;
+    padding-right: 5%;
+    align-items: center;
+    height: 700px;
+}
+
+.img_contenedor3{
+    display: block;
+    
+    object-fit: cover;
+    border-radius: 60px;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.img_contenedor3:hover{
+    opacity: 0.9;
+    background-color: var(--color3);
+}
+
+
+
+/*      CSS PRODUCTOS   */
+
+main{
+    max-width: 100%;
+    padding:1rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr ;
+    grid-template-rows: 350px 350px ;
+    grid-gap: 1.3rem; /*16px por defecto en los navegadores*/
+}
+
+.imagen_productos{
+    width:100%;
+    height: 100%;
+    border-radius: 20px;
+    object-fit: cover; /*recorta la img para que se vea mejor definida*/
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+/* casilla anillos */
+.item-a{
+    grid-column: 1 / 3;
+}
+/* casilla collares */
+.item-b{
+    grid-row: 1 / 3;
+    grid-column: 3 / 4;
+}
+/* cuadrícula */
+.item-a, .item-b, .item-c, .item-d{
+    position: relative;
+    display: inline-block;
+}
+/* imágenes productos */
+.item-a .imagen_productos, .item-b .imagen_productos, .item-c .imagen_productos, .item-d .imagen_productos {
+    display: block;
+}
+/* hover de imágenes */
+.imagen_productos:hover{
+    opacity: 0.2;
+}
+/* texto de imágenes transparente */
+.texto_imagen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: transparent;
+    color: var(--color1);
+    font-family: "Poppins Regular";
+    font-weight: 800;
+    font-size: 40px;
+    opacity: 0;                 /* oculto al inicio */
+    transition: opacity 0.3s;   /* animación suave */
+}
+/* texto de imágenes visible en hover */
+.item-a:hover .texto_imagen,  .item-b:hover .texto_imagen,  .item-c:hover .texto_imagen,  .item-d:hover .texto_imagen{
+    opacity: 1;  
+    border: 2px solid var(--color1);  
+    border-radius: 50px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+
+
+/*      CSS PRESUPUESTO     */
+
+.contenido_presupuesto{
+    display: flex;
+}
+/* título */
+.presupuesto{
+    display: flex;
+    max-width: 60%;
+}
+/* formulario */
+.formulario{
+    width:35%;
+    margin: 50px auto;
+    padding-top: 70px;
+}
+
+.campo_formulario{
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--color1);
+}
+/* texto campo */
+.nombre_campo {
+    width: 180px;
+    font-family: "Poppins Regular";
+    font-size: 20px;
+    color:var(--color1); 
+}
+/* eliminar borde campos formulario */
+.caja{
+    border:0px;  
+    background-color: var(--color2);
+}
+/* checkbox "Política de privacidad" */
+.texto_politica{
+    font-family: "Poppins Regular";
+    color: var(--color3);
+}
+/* botón "Enviar" */
+.enviar{
+    font-family: "Poppins Regular";
+    font-size: 17px;
+    color: var(--color1);
+    border-radius: 50px;
+    margin-top: 20px;
+    border: 1px solid var(--color1);
+    padding-left: 10px;
+    padding-right: 10px;
+    background-color: var(--color2);
+}
+
+.enviar:hover{
+    background-color: var(--color3);
+    color:var(--color2);
+    border: 1px solid var(--color3);
+}
+
+
+
+/*    CSS CONTACTO    */
+/* dibujo mapa */
+.mapa_contacto{
+    display: flex;
+    max-width: 35%;
+    float: right;
+    margin-bottom: 100px;
+}
+/* texto ubicación y horario */
+.texto_contacto{
+    display: flex;
+    float: left;
+    margin-left:40%;
+    margin-top: 90px;
+    line-height: 3rem;
+    font-family: "Poppins SemiBold";
+    font-size: 20px;
+    color: var(--color1);
+}
+/* mapa interactivo */
+.contenedor2_contacto{
+    margin-top: 90px;
+}
+
+.mapa_interactivo{
+    width: 100%;
+}
+
+
+
+/*      CSS FOOTER      */
+
+footer{
+    background-color:var(--color1);
+    max-height: 300px;
+    overflow: hidden;
+    display: flex;
+    justify-content:space-between; /* izquierda - centro - derecha */
+    align-items: center;            /* alinear verticalmente */ 
+}
+/* logo */
+.img_logo{
+    object-fit: cover;
+    width:430px;
+}
+
+.footer_izquierda{
+   display: flex;
+   justify-content: center;
+   min-width: 30%;
+   max-height: 300px;
+}
+/* icono redes sociales */
+.footer_iconos{
+    display: flex;
+    gap: 40px;
+    min-width: 30%;
+}
+/* texto "aviso legal" */
+.aviso_legal{
+    text-align: center;
+    font-family: "Poppins Regular";
+    font-size: 15px;
+    text-decoration: underline;
+    color: var(--color2);
+}
+/* ubicación y horario */
+.footer_derecha{
+    display: flex;
+    min-width: 30%;
+    justify-content: center;
+    font-family: "Poppins Regular";
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 40px;
+    color: var(--color2);
+}
+
+
+
+
+

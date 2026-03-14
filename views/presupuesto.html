@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuesto</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <nav id="menu">
+        <img src="../images/logo_marron.png" class="logo_nav" alt="logo crema" height="90">
+        <a href="../index.html">Inicio</a>
+        <a href="productos.html" >Productos</a>
+        <a href="presupuesto.html" class="activo">Presupuesto</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+    <!-- título -->
+    <div class="contenido_presupuesto">
+        <div class="presupuesto">
+            <h1>Presu<br>puesto</h1>
+        </div>
+        <!-- formulario -->
+        <form name="formulario" method="post" action="CGI" class="formulario">
+            <!-- campo "Nombre" -->
+            <div class="campo_formulario">
+                <label class="nombre_campo">NOMBRE:</label>
+                <input type="text" name="Nombre" class="caja" maxlength="50" size="40"  value="" placeholder="" required>
+            </div>
+            <!-- campo "Teléfono" -->
+            <div class="campo_formulario">
+                <label class="nombre_campo">TELÉFONO:</label>
+                <input type="number" name="Teléfono" class="caja" value="" placeholder="" required>
+            </div>
+            <!-- campo "Email" -->
+            <div class="campo_formulario">
+                <label class="nombre_campo">EMAIL:</label>
+                <input type="email" name="correo" class="caja" maxlength="50" value="" placeholder="" required>
+            </div>
+            <!-- campo "Solicite más información" -->
+            <div class="campo_formulario">
+                <label class="nombre_campo">SOLICITE MÁS INFORMACIÓN:</label>
+                <textarea cols="50" rows="6" name="Nombre" class="caja" maxlength="50" placeholder="" required></textarea>
+            </div>
+            <!-- casilla checkbox -->
+            <div class="campo_formulario_checkbox">
+                <input type="checkbox" name="casilla" class="checkbox"   value="Política de privacidad"  required>
+                <span class="texto_politica">Política de Privacidad</span>
+            </div>
+            <div class="boton_enviar">
+            <input type="submit" name="boton" value="Enviar" class="enviar">
+            </div>
+        </form>
+    </div>
+    <!-- footer -->
+    <footer>
+        <div class="footer_izquierda">
+            <img src="../images/logo_crema.png" alt="logo_crema"  height="430" class="img_logo" >
+        </div>
+        <div class="footer_centro">
+            <div class="footer_iconos">
+                <a href="https://www.instagram.com">
+                    <img src="../images/icono_instagram.svg" alt="icono_instagram" >
+                </a>
+                <a href="https://www.gmail.com">
+                    <img src="../images/icono_mail.svg" alt="icono_mail">
+                </a>
+                <a href="https://www.facebook.com">
+                    <img src="../images/icono_facebook.svg" alt="icono_facebook">
+                </a>
+            </div>
+            <p class="aviso_legal">Aviso legal</p>
+        </div>
+        <div class="footer_derecha">
+            C/ Sindicat, 14, Palma <br>+34 654 876 593 <br>Horario: <br>Lun - Vie: 9:00 - 16:00<br>Sáb: 10:00 - 15:00<br> 
+        </div>
+    </footer>  
+</body>
+</html>
